@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:resachev_client/models/usr.dart';
-import 'package:resachev_client/screens/main_app/modification_info_user.dart';
 import 'package:resachev_client/widgets/info_user/info_ligne_user.dart';
 
 // Carte affichant les informations de l'utilisateur
 class UserInfoCard extends StatelessWidget {
   final User user;
-  const UserInfoCard({super.key, required this.user});
+  // Callback : méthode du widget parent exécutée quand on appuie sur « Modifier »
+  final Future<void> Function() onEdit;
+  const UserInfoCard({super.key, required this.user, required this.onEdit});
 
   String get _initials {
     final p = (user.prenom != null && user.prenom!.isNotEmpty)
@@ -50,15 +51,10 @@ class UserInfoCard extends StatelessWidget {
               valeur: user.email ?? '',
             ),
             const SizedBox(height: 12),
-            // Bouton ouvrant le formulaire de modification
+            // Bouton ouvrant le formulaire de modification : il prévient le parent via le callback
             FilledButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => MajInfoUsr(user: user),
-                  ),
-                );
+                onEdit();
               },
               child: const Text('Modifier'),
             ),

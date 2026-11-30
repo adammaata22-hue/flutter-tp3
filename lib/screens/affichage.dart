@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resachev_client/screens/main_app/accueil_app.dart';
+import 'package:resachev_client/screens/main_app/liste_rdv.dart';
 import 'package:resachev_client/screens/main_app/param_app.dart';
 import 'package:resachev_client/screens/screen_login/log_user.dart';
 import 'package:resachev_client/widgets/appbar.dart';
@@ -39,7 +40,7 @@ class _PageLogPState extends State<PageLogP> {
           currentBody = Accueil(onNavigate: afficherNouvellePage);
           break;
         case 1:
-          currentBody = const Center(child: Text('Liste des reservations'));
+          currentBody = const ListeRdv();
           break;
         case 2:
           currentBody = const ParamApp();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resachev_client/models/usr.dart';
+import 'package:resachev_client/screens/main_app/modification_info_user.dart';
 import 'package:resachev_client/screens/screen_login/log_user.dart';
 import 'package:resachev_client/services/api/gestionUsr/usr_api.dart';
 import 'package:resachev_client/services/gestion_token/token.dart';
@@ -63,6 +64,20 @@ class _ParamAppState extends State<ParamApp> {
     }
   }
 
+  // Ouvre l'écran de modification et récupère l'utilisateur modifié au retour
+  Future<void> _modificationUserInfo() async {
+    final updatedUser = await Navigator.push<User>(
+      context,
+      MaterialPageRoute(builder: (_) => MajInfoUsr(user: userInfo!)),
+    );
+    // null si l'utilisateur est revenu en arrière sans enregistrer
+    if (updatedUser != null) {
+      setState(() {
+        userInfo = updatedUser;
+      });
+    }
+  }
+
   // Carte affichée quand l'utilisateur n'est pas connecté
   Widget _carteNonConnecte() {
     return Card(
@@ -121,7 +136,10 @@ class _ParamAppState extends State<ParamApp> {
             child: isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : (isLog && userInfo != null)
-                    ? UserInfoCard(user: userInfo!)
+                    ? UserInfoCard(
+                        user: userInfo!,
+                        onEdit: _modificationUserInfo,
+                      )
                     : _carteNonConnecte(),
           ),
         ),
