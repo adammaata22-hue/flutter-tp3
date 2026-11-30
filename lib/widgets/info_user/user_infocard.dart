@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:resachev_client/models/usr.dart';
+import 'package:resachev_client/screens/main_app/modification_info_user.dart';
 import 'package:resachev_client/widgets/info_user/info_ligne_user.dart';
 
 // Carte affichant les informations de l'utilisateur
@@ -47,6 +48,19 @@ class UserInfoCard extends StatelessWidget {
               icone: Icons.email,
               label: 'Email',
               valeur: user.email ?? '',
+            ),
+            const SizedBox(height: 12),
+            // Bouton ouvrant le formulaire de modification
+            FilledButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => MajInfoUsr(user: user),
+                  ),
+                );
+              },
+              child: const Text('Modifier'),
             ),
           ],
         ),

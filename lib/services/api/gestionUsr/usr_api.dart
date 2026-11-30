@@ -174,4 +174,38 @@ class UsrApi {
     }
     return null;
   }
+
+  // TP3 : permet de modifier les informations de l'utilisateur connecté
+  static Future<User?> updateProfile({
+    required String nomUsr,
+    required String prenomUsr,
+    required String emailUsr,
+  }) async {
+    final token = await GestionToken.getToken();
+    if (token == null || token.isEmpty) {
+      return null;
+    }
+
+    final response = await http.put(
+      Uri.parse('${AppConfig.apiBaseUrl}/mobile/me'),
+      headers: {
+        'accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'nom': nomUsr,
+        'prenom': prenomUsr,
+        'email': emailUsr,
+      }),
+    );
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return User.fromJson(data['utilisateur']);
+    }
+    if (response.statusCode == 401) {
+      return null;
+    }
+    return null;
+  }
 }
